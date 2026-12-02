@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+data/
+sim/
+sim_low/
+runs/
+*.pt
+*.npz
+*.zip
