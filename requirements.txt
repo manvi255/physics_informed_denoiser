@@ -1,0 +1,6 @@
+numpy
+scipy
+scikit-image
+h5py
+matplotlib
+torch  # Phase 3+. CPU build: pip install torch --index-url https://download.pytorch.org/whl/cpu
