@@ -1,0 +1,34 @@
+﻿device=cpu  weights=167,569  train slices=200  val slices=10  batches/epoch=250
+noisy input PSNR on val: 125000:41.24  62500:38.25  31250:35.21  15625:32.15
+epoch   1/30  loss 3.116e-03  val PSNR 125000:38.30  62500:36.91  31250:35.02  15625:32.64  (427s, total 7.1 min)  *best
+epoch   2/30  loss 9.767e-05  val PSNR 125000:39.09  62500:37.92  31250:36.19  15625:33.85  (481s, total 15.1 min)  *best
+epoch   3/30  loss 7.595e-05  val PSNR 125000:38.90  62500:37.90  31250:36.39  15625:34.23  (399s, total 21.8 min)  *best
+epoch   4/30  loss 6.485e-05  val PSNR 125000:40.90  62500:39.53  31250:37.58  15625:35.00  (385s, total 28.2 min)  *best
+epoch   5/30  loss 5.923e-05  val PSNR 125000:41.07  62500:39.73  31250:37.83  15625:35.28  (365s, total 34.3 min)  *best
+epoch   6/30  loss 5.655e-05  val PSNR 125000:41.26  62500:39.95  31250:38.07  15625:35.55  (350s, total 40.1 min)  *best
+epoch   7/30  loss 5.242e-05  val PSNR 125000:40.85  62500:39.71  31250:38.04  15625:35.69  (361s, total 46.1 min)
+epoch   8/30  loss 5.132e-05  val PSNR 125000:39.71  62500:38.79  31250:37.36  15625:35.30  (344s, total 51.9 min)
+epoch   9/30  loss 4.893e-05  val PSNR 125000:40.08  62500:39.14  31250:37.68  15625:35.55  (355s, total 57.8 min)
+epoch  10/30  loss 4.937e-05  val PSNR 125000:40.56  62500:39.53  31250:37.97  15625:35.75  (366s, total 63.9 min)
+epoch  11/30  loss 4.505e-05  val PSNR 125000:41.83  62500:40.62  31250:38.87  15625:36.44  (384s, total 70.3 min)  *best
+epoch  12/30  loss 4.636e-05  val PSNR 125000:41.71  62500:40.56  31250:38.86  15625:36.52  (403s, total 77.0 min)
+epoch  13/30  loss 4.478e-05  val PSNR 125000:41.49  62500:40.40  31250:38.78  15625:36.48  (404s, total 83.8 min)
+epoch  14/30  loss 4.228e-05  val PSNR 125000:41.91  62500:40.73  31250:39.03  15625:36.68  (413s, total 90.6 min)  *best
+epoch  15/30  loss 4.189e-05  val PSNR 125000:40.93  62500:39.96  31250:38.50  15625:36.39  (404s, total 97.4 min)
+epoch  16/30  loss 3.978e-05  val PSNR 125000:41.99  62500:40.78  31250:39.06  15625:36.68  (383s, total 103.7 min)  *best
+epoch  17/30  loss 4.050e-05  val PSNR 125000:41.92  62500:40.77  31250:39.09  15625:36.75  (371s, total 109.9 min)
+epoch  18/30  loss 3.761e-05  val PSNR 125000:42.23  62500:40.98  31250:39.21  15625:36.80  (377s, total 116.2 min)  *best
+epoch  19/30  loss 3.648e-05  val PSNR 125000:41.69  62500:40.59  31250:38.98  15625:36.69  (411s, total 123.1 min)
+epoch  20/30  loss 3.638e-05  val PSNR 125000:42.28  62500:41.05  31250:39.33  15625:36.98  (327s, total 128.5 min)  *best
+epoch  21/30  loss 3.521e-05  val PSNR 125000:42.42  62500:41.18  31250:39.44  15625:37.08  (404s, total 135.2 min)  *best
+epoch  22/30  loss 3.440e-05  val PSNR 125000:42.13  62500:40.94  31250:39.24  15625:36.92  (374s, total 141.5 min)
+epoch  23/30  loss 3.488e-05  val PSNR 125000:42.50  62500:41.25  31250:39.50  15625:37.11  (368s, total 147.6 min)  *best
+epoch  24/30  loss 3.456e-05  val PSNR 125000:42.52  62500:41.27  31250:39.50  15625:37.12  (366s, total 153.7 min)  *best
+epoch  25/30  loss 3.400e-05  val PSNR 125000:42.57  62500:41.32  31250:39.55  15625:37.17  (383s, total 160.1 min)  *best
+epoch  26/30  loss 3.350e-05  val PSNR 125000:42.64  62500:41.37  31250:39.61  15625:37.23  (333s, total 165.6 min)  *best
+epoch  27/30  loss 3.325e-05  val PSNR 125000:42.63  62500:41.35  31250:39.58  15625:37.20  (339s, total 171.3 min)
+epoch  28/30  loss 3.334e-05  val PSNR 125000:42.67  62500:41.38  31250:39.60  15625:37.20  (334s, total 176.8 min)  *best
+epoch  29/30  loss 3.371e-05  val PSNR 125000:42.69  62500:41.39  31250:39.60  15625:37.19  (351s, total 182.7 min)  *best
+epoch  30/30  loss 3.349e-05  val PSNR 125000:42.70  62500:41.40  31250:39.60  15625:37.19  (376s, total 189.0 min)  *best
+Done. Best model: D:\pinn\runs\mse_baseline\best.pt
+exit=0 total=189.1 min
