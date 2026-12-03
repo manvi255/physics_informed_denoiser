@@ -1,0 +1,246 @@
+﻿===== full_pm_edge_c2  16:45 =====
+device=cpu  weights=167,569  train slices=200  val slices=10  batches/epoch=250  loss=pm_edge lam=0.2 lam2=1.0 c=2.0  sigma_ref=0.00742 (30.2 HU)
+noisy input PSNR on val: 125000:41.24  62500:38.25  31250:35.21  15625:32.15
+epoch   1/30  loss 3.527e-03 (mse 2.793e-03, reg 6.680e-04)  val PSNR 125000:39.31  62500:37.68  31250:35.56  15625:32.95  (378s, total 6.3 min)  *best
+epoch   2/30  loss 1.642e-04 (mse 8.757e-05, reg 2.449e-04)  val PSNR 125000:38.39  62500:37.38  31250:35.86  15625:33.67  (349s, total 12.1 min)
+epoch   3/30  loss 1.262e-04 (mse 6.928e-05, reg 1.835e-04)  val PSNR 125000:38.14  62500:37.23  31250:35.85  15625:33.84  (5087s, total 96.9 min)
+epoch   4/30  loss 1.029e-04 (mse 5.788e-05, reg 1.408e-04)  val PSNR 125000:40.75  62500:39.40  31250:37.50  15625:34.97  (354s, total 102.8 min)  *best
+epoch   5/30  loss 9.779e-05 (mse 5.562e-05, reg 1.319e-04)  val PSNR 125000:40.89  62500:39.58  31250:37.74  15625:35.26  (371s, total 109.0 min)  *best
+epoch   6/30  loss 9.147e-05 (mse 5.414e-05, reg 1.138e-04)  val PSNR 125000:41.33  62500:39.98  31250:38.09  15625:35.56  (352s, total 114.8 min)  *best
+epoch   7/30  loss 8.059e-05 (mse 4.791e-05, reg 9.709e-05)  val PSNR 125000:42.03  62500:40.53  31250:38.49  15625:35.87  (351s, total 120.7 min)  *best
+epoch   8/30  loss 8.040e-05 (mse 4.904e-05, reg 9.177e-05)  val PSNR 125000:40.17  62500:39.18  31250:37.69  15625:35.56  (340s, total 126.4 min)
+epoch   9/30  loss 7.676e-05 (mse 4.756e-05, reg 8.331e-05)  val PSNR 125000:38.89  62500:38.08  31250:36.83  15625:34.95  (328s, total 131.8 min)
+epoch  10/30  loss 7.396e-05 (mse 4.669e-05, reg 7.656e-05)  val PSNR 125000:41.67  62500:40.46  31250:38.71  15625:36.30  (374s, total 138.0 min)
+epoch  11/30  loss 6.837e-05 (mse 4.278e-05, reg 7.063e-05)  val PSNR 125000:40.47  62500:39.52  31250:38.10  15625:35.99  (394s, total 144.6 min)
+epoch  12/30  loss 6.701e-05 (mse 4.263e-05, reg 6.674e-05)  val PSNR 125000:40.68  62500:39.75  31250:38.34  15625:36.27  (355s, total 150.5 min)
+epoch  13/30  loss 6.381e-05 (mse 4.068e-05, reg 6.253e-05)  val PSNR 125000:42.27  62500:41.07  31250:39.33  15625:36.94  (359s, total 156.5 min)  *best
+epoch  14/30  loss 6.244e-05 (mse 4.018e-05, reg 5.913e-05)  val PSNR 125000:40.88  62500:39.96  31250:38.54  15625:36.45  (355s, total 162.4 min)
+epoch  15/30  loss 6.045e-05 (mse 3.890e-05, reg 5.611e-05)  val PSNR 125000:42.16  62500:41.00  31250:39.31  15625:36.94  (362s, total 168.5 min)
+epoch  16/30  loss 5.836e-05 (mse 3.776e-05, reg 5.352e-05)  val PSNR 125000:42.54  62500:41.25  31250:39.42  15625:36.94  (407s, total 175.2 min)  *best
+epoch  17/30  loss 5.891e-05 (mse 3.833e-05, reg 5.313e-05)  val PSNR 125000:42.01  62500:40.88  31250:39.23  15625:36.91  (429s, total 182.4 min)
+epoch  18/30  loss 5.553e-05 (mse 3.603e-05, reg 4.919e-05)  val PSNR 125000:42.61  62500:41.34  31250:39.52  15625:37.04  (422s, total 189.4 min)  *best
+epoch  19/30  loss 5.276e-05 (mse 3.442e-05, reg 4.565e-05)  val PSNR 125000:41.79  62500:40.71  31250:39.10  15625:36.79  (437s, total 196.7 min)
+epoch  20/30  loss 5.267e-05 (mse 3.453e-05, reg 4.436e-05)  val PSNR 125000:42.51  62500:41.31  31250:39.57  15625:37.18  (351s, total 202.6 min)
+===== RESTART after reboot 21:01 =====
+===== full_pm_edge_c2  21:02 =====
+device=cpu  weights=167,569  train slices=200  val slices=10  batches/epoch=250  loss=pm_edge lam=0.2 lam2=1.0 c=2.0  sigma_ref=0.00742 (30.2 HU)
+noisy input PSNR on val: 125000:41.24  62500:38.25  31250:35.21  15625:32.15
+RESUMING from checkpoint: epoch 20 done, continuing at epoch 21
+epoch  21/30  loss 5.103e-05 (mse 3.369e-05, reg 4.176e-05)  val PSNR 125000:42.61  62500:41.37  31250:39.61  15625:37.23  (340s, total 5.7 min)  *best
+epoch  22/30  loss 4.970e-05 (mse 3.273e-05, reg 4.030e-05)  val PSNR 125000:42.58  62500:41.33  31250:39.54  15625:37.11  (352s, total 11.5 min)
+epoch  23/30  loss 5.013e-05 (mse 3.324e-05, reg 3.999e-05)  val PSNR 125000:42.36  62500:41.19  31250:39.50  15625:37.17  (351s, total 17.4 min)
+epoch  24/30  loss 4.991e-05 (mse 3.306e-05, reg 3.916e-05)  val PSNR 125000:42.66  62500:41.43  31250:39.68  15625:37.29  (349s, total 23.2 min)  *best
+epoch  25/30  loss 4.902e-05 (mse 3.265e-05, reg 3.808e-05)  val PSNR 125000:42.74  62500:41.48  31250:39.71  15625:37.30  (353s, total 29.1 min)  *best
+epoch  26/30  loss 4.817e-05 (mse 3.207e-05, reg 3.737e-05)  val PSNR 125000:42.66  62500:41.46  31250:39.75  15625:37.39  (349s, total 34.9 min)
+epoch  27/30  loss 4.786e-05 (mse 3.188e-05, reg 3.654e-05)  val PSNR 125000:42.74  62500:41.48  31250:39.72  15625:37.33  (358s, total 40.9 min)  *best
+epoch  28/30  loss 4.806e-05 (mse 3.198e-05, reg 3.650e-05)  val PSNR 125000:42.77  62500:41.51  31250:39.74  15625:37.34  (350s, total 46.7 min)  *best
+epoch  29/30  loss 4.842e-05 (mse 3.233e-05, reg 3.690e-05)  val PSNR 125000:42.83  62500:41.54  31250:39.74  15625:37.32  (345s, total 52.4 min)  *best
+epoch  30/30  loss 4.805e-05 (mse 3.215e-05, reg 3.662e-05)  val PSNR 125000:42.83  62500:41.54  31250:39.74  15625:37.32  (353s, total 58.3 min)  *best
+Done. Best model: D:\pinn\runs\full_pm_edge_c2\best.pt
+Test set: 60 slices from the 10 test patients. Model: full_pm_edge_c2 (best.pt, epoch 30).
+
+| Dose I0 | seen in training? | input PSNR | output PSNR | input SSIM | output SSIM | input RMSE (HU) | output RMSE (HU) | output edge RMSE (HU) | output flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| 125000 | yes | 42.67 | 44.63 | 0.948 | 0.977 | 21.2 | 16.3 | 20.7 | 13.1 |
+| 62500 | no | 39.65 | 43.19 | 0.908 | 0.969 | 30.0 | 18.9 | 25.3 | 15.2 |
+| 31250 | yes | 36.63 | 41.28 | 0.846 | 0.954 | 42.5 | 23.1 | 32.3 | 18.7 |
+| 15625 | no | 33.57 | 38.79 | 0.758 | 0.923 | 60.5 | 30.5 | 43.8 | 25.0 |
+Saved runs\full_pm_edge_c2\test_metrics.md and runs\full_pm_edge_c2\test_examples.png
+### Dose 125000 (seen in training)
+
+| run | loss | lam | lam2 | c | PSNR | SSIM | RMSE (HU) | edge RMSE (HU) | flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| (noisy input) | - | - | - | - | 42.67 | 0.948 | 21.2 | 20.2 | 21.3 |
+| mse_baseline | mse | 0 | 0 | - | 44.42 | 0.977 | 16.6 | 22.2 | 13.2 |
+| full_pm_edge_c2 | pm_edge | 0.2 | 1.0 | 2.0 | 44.63 | 0.977 | 16.3 | 20.7 | 13.1 |
+
+### Dose 62500 (UNSEEN in training)
+
+| run | loss | lam | lam2 | c | PSNR | SSIM | RMSE (HU) | edge RMSE (HU) | flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| (noisy input) | - | - | - | - | 39.65 | 0.908 | 30.0 | 28.6 | 30.1 |
+| mse_baseline | mse | 0 | 0 | - | 42.99 | 0.969 | 19.2 | 26.8 | 15.3 |
+| full_pm_edge_c2 | pm_edge | 0.2 | 1.0 | 2.0 | 43.19 | 0.969 | 18.9 | 25.3 | 15.2 |
+
+### Dose 31250 (seen in training)
+
+| run | loss | lam | lam2 | c | PSNR | SSIM | RMSE (HU) | edge RMSE (HU) | flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| (noisy input) | - | - | - | - | 36.63 | 0.846 | 42.5 | 40.3 | 42.7 |
+| mse_baseline | mse | 0 | 0 | - | 41.10 | 0.954 | 23.5 | 34.0 | 18.7 |
+| full_pm_edge_c2 | pm_edge | 0.2 | 1.0 | 2.0 | 41.28 | 0.954 | 23.1 | 32.3 | 18.7 |
+
+### Dose 15625 (UNSEEN in training)
+
+| run | loss | lam | lam2 | c | PSNR | SSIM | RMSE (HU) | edge RMSE (HU) | flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| (noisy input) | - | - | - | - | 33.57 | 0.758 | 60.5 | 57.3 | 60.9 |
+| mse_baseline | mse | 0 | 0 | - | 38.64 | 0.923 | 30.9 | 45.5 | 24.9 |
+| full_pm_edge_c2 | pm_edge | 0.2 | 1.0 | 2.0 | 38.79 | 0.923 | 30.5 | 43.8 | 25.0 |
+
+Saved outputs\comparison_full.md
+===== full_pm_noise_res_c2  22:02 =====
+device=cpu  weights=167,569  train slices=200  val slices=10  batches/epoch=250  loss=pm_noise_res lam=0.2 lam2=0.0 c=2.0  sigma_ref=0.00742 (30.2 HU)
+noisy input PSNR on val: 125000:41.24  62500:38.25  31250:35.21  15625:32.15
+epoch   1/30  loss 3.240e-03 (mse 3.105e-03, reg 6.736e-04)  val PSNR 125000:38.39  62500:37.23  31250:35.51  15625:33.20  (353s, total 5.9 min)  *best
+epoch   2/30  loss 1.351e-04 (mse 9.109e-05, reg 2.201e-04)  val PSNR 125000:38.34  62500:37.43  31250:36.01  15625:33.90  (356s, total 11.8 min)  *best
+epoch   3/30  loss 1.087e-04 (mse 7.368e-05, reg 1.750e-04)  val PSNR 125000:37.31  62500:36.58  31250:35.41  15625:33.63  (411s, total 18.7 min)
+epoch   4/30  loss 8.918e-05 (mse 6.144e-05, reg 1.387e-04)  val PSNR 125000:40.58  62500:39.36  31250:37.59  15625:35.15  (354s, total 24.6 min)  *best
+epoch   5/30  loss 8.466e-05 (mse 5.925e-05, reg 1.270e-04)  val PSNR 125000:40.06  62500:39.02  31250:37.47  15625:35.24  (372s, total 30.8 min)
+epoch   6/30  loss 7.484e-05 (mse 5.343e-05, reg 1.071e-04)  val PSNR 125000:41.02  62500:39.87  31250:38.21  15625:35.88  (360s, total 36.8 min)  *best
+epoch   7/30  loss 7.026e-05 (mse 5.101e-05, reg 9.625e-05)  val PSNR 125000:41.17  62500:40.04  31250:38.40  15625:36.09  (353s, total 42.7 min)  *best
+epoch   8/30  loss 7.015e-05 (mse 5.230e-05, reg 8.926e-05)  val PSNR 125000:39.75  62500:38.94  31250:37.68  15625:35.77  (361s, total 48.7 min)
+epoch   9/30  loss 6.575e-05 (mse 4.986e-05, reg 7.942e-05)  val PSNR 125000:40.34  62500:39.45  31250:38.09  15625:36.06  (395s, total 55.3 min)
+epoch  10/30  loss 6.153e-05 (mse 4.714e-05, reg 7.194e-05)  val PSNR 125000:41.00  62500:40.04  31250:38.58  15625:36.42  (399s, total 61.9 min)  *best
+epoch  11/30  loss 5.976e-05 (mse 4.625e-05, reg 6.756e-05)  val PSNR 125000:39.68  62500:38.94  31250:37.75  15625:35.90  (399s, total 68.6 min)
+epoch  12/30  loss 5.786e-05 (mse 4.495e-05, reg 6.453e-05)  val PSNR 125000:41.40  62500:40.42  31250:38.96  15625:36.82  (405s, total 75.3 min)  *best
+epoch  13/30  loss 5.587e-05 (mse 4.352e-05, reg 6.173e-05)  val PSNR 125000:40.15  62500:39.38  31250:38.17  15625:36.30  (406s, total 82.1 min)
+epoch  14/30  loss 5.351e-05 (mse 4.169e-05, reg 5.911e-05)  val PSNR 125000:40.61  62500:39.78  31250:38.50  15625:36.58  (407s, total 88.9 min)
+epoch  15/30  loss 5.165e-05 (mse 4.078e-05, reg 5.432e-05)  val PSNR 125000:41.63  62500:40.65  31250:39.18  15625:37.01  (402s, total 95.6 min)  *best
+epoch  16/30  loss 4.913e-05 (mse 3.898e-05, reg 5.077e-05)  val PSNR 125000:41.87  62500:40.81  31250:39.25  15625:37.03  (401s, total 102.2 min)  *best
+epoch  17/30  loss 5.431e-05 (mse 4.288e-05, reg 5.716e-05)  val PSNR 125000:41.98  62500:40.86  31250:39.24  15625:36.96  (393s, total 108.8 min)  *best
+epoch  18/30  loss 4.930e-05 (mse 3.890e-05, reg 5.198e-05)  val PSNR 125000:41.97  62500:40.89  31250:39.30  15625:37.07  (398s, total 115.4 min)  *best
+epoch  19/30  loss 4.575e-05 (mse 3.642e-05, reg 4.664e-05)  val PSNR 125000:41.98  62500:40.94  31250:39.41  15625:37.23  (397s, total 122.1 min)  *best
+epoch  20/30  loss 4.486e-05 (mse 3.587e-05, reg 4.494e-05)  val PSNR 125000:42.03  62500:40.99  31250:39.47  15625:37.31  (397s, total 128.7 min)  *best
+epoch  21/30  loss 4.349e-05 (mse 3.503e-05, reg 4.229e-05)  val PSNR 125000:42.04  62500:41.01  31250:39.50  15625:37.35  (391s, total 135.2 min)  *best
+epoch  22/30  loss 4.226e-05 (mse 3.415e-05, reg 4.056e-05)  val PSNR 125000:42.09  62500:40.97  31250:39.35  15625:37.10  (399s, total 141.8 min)
+epoch  23/30  loss 4.249e-05 (mse 3.446e-05, reg 4.018e-05)  val PSNR 125000:42.07  62500:41.04  31250:39.54  15625:37.40  (401s, total 148.5 min)  *best
+epoch  24/30  loss 4.222e-05 (mse 3.433e-05, reg 3.947e-05)  val PSNR 125000:42.06  62500:41.02  31250:39.50  15625:37.35  (402s, total 155.2 min)
+epoch  25/30  loss 4.138e-05 (mse 3.376e-05, reg 3.810e-05)  val PSNR 125000:42.00  62500:40.98  31250:39.49  15625:37.37  (403s, total 161.9 min)
+epoch  26/30  loss 4.070e-05 (mse 3.322e-05, reg 3.740e-05)  val PSNR 125000:42.12  62500:41.10  31250:39.61  15625:37.47  (407s, total 168.7 min)  *best
+epoch  27/30  loss 4.027e-05 (mse 3.298e-05, reg 3.646e-05)  val PSNR 125000:42.15  62500:41.11  31250:39.59  15625:37.44  (414s, total 175.6 min)  *best
+epoch  28/30  loss 4.034e-05 (mse 3.306e-05, reg 3.640e-05)  val PSNR 125000:42.17  62500:41.13  31250:39.62  15625:37.47  (363s, total 181.7 min)  *best
+epoch  29/30  loss 4.069e-05 (mse 3.334e-05, reg 3.673e-05)  val PSNR 125000:42.24  62500:41.17  31250:39.61  15625:37.43  (387s, total 188.1 min)  *best
+epoch  30/30  loss 4.044e-05 (mse 3.316e-05, reg 3.641e-05)  val PSNR 125000:42.27  62500:41.18  31250:39.62  15625:37.43  (379s, total 194.4 min)  *best
+Done. Best model: D:\pinn\runs\full_pm_noise_res_c2\best.pt
+Test set: 60 slices from the 10 test patients. Model: full_pm_noise_res_c2 (best.pt, epoch 30).
+
+| Dose I0 | seen in training? | input PSNR | output PSNR | input SSIM | output SSIM | input RMSE (HU) | output RMSE (HU) | output edge RMSE (HU) | output flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| 125000 | yes | 42.67 | 44.09 | 0.948 | 0.976 | 21.2 | 17.3 | 23.5 | 13.3 |
+| 62500 | no | 39.65 | 42.86 | 0.908 | 0.969 | 30.0 | 19.6 | 27.7 | 15.1 |
+| 31250 | yes | 36.63 | 41.16 | 0.846 | 0.956 | 42.5 | 23.4 | 34.3 | 18.1 |
+| 15625 | no | 33.57 | 38.89 | 0.758 | 0.929 | 60.5 | 30.1 | 45.1 | 23.7 |
+Saved runs\full_pm_noise_res_c2\test_metrics.md and runs\full_pm_noise_res_c2\test_examples.png
+### Dose 125000 (seen in training)
+
+| run | loss | lam | lam2 | c | PSNR | SSIM | RMSE (HU) | edge RMSE (HU) | flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| (noisy input) | - | - | - | - | 42.67 | 0.948 | 21.2 | 20.2 | 21.3 |
+| mse_baseline | mse | 0 | 0 | - | 44.42 | 0.977 | 16.6 | 22.2 | 13.2 |
+| full_pm_edge_c2 | pm_edge | 0.2 | 1.0 | 2.0 | 44.63 | 0.977 | 16.3 | 20.7 | 13.1 |
+| full_pm_noise_res_c2 | pm_noise_res | 0.2 | 0.0 | 2.0 | 44.09 | 0.976 | 17.3 | 23.5 | 13.3 |
+
+### Dose 62500 (UNSEEN in training)
+
+| run | loss | lam | lam2 | c | PSNR | SSIM | RMSE (HU) | edge RMSE (HU) | flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| (noisy input) | - | - | - | - | 39.65 | 0.908 | 30.0 | 28.6 | 30.1 |
+| mse_baseline | mse | 0 | 0 | - | 42.99 | 0.969 | 19.2 | 26.8 | 15.3 |
+| full_pm_edge_c2 | pm_edge | 0.2 | 1.0 | 2.0 | 43.19 | 0.969 | 18.9 | 25.3 | 15.2 |
+| full_pm_noise_res_c2 | pm_noise_res | 0.2 | 0.0 | 2.0 | 42.86 | 0.969 | 19.6 | 27.7 | 15.1 |
+
+### Dose 31250 (seen in training)
+
+| run | loss | lam | lam2 | c | PSNR | SSIM | RMSE (HU) | edge RMSE (HU) | flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| (noisy input) | - | - | - | - | 36.63 | 0.846 | 42.5 | 40.3 | 42.7 |
+| mse_baseline | mse | 0 | 0 | - | 41.10 | 0.954 | 23.5 | 34.0 | 18.7 |
+| full_pm_edge_c2 | pm_edge | 0.2 | 1.0 | 2.0 | 41.28 | 0.954 | 23.1 | 32.3 | 18.7 |
+| full_pm_noise_res_c2 | pm_noise_res | 0.2 | 0.0 | 2.0 | 41.16 | 0.956 | 23.4 | 34.3 | 18.1 |
+
+### Dose 15625 (UNSEEN in training)
+
+| run | loss | lam | lam2 | c | PSNR | SSIM | RMSE (HU) | edge RMSE (HU) | flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| (noisy input) | - | - | - | - | 33.57 | 0.758 | 60.5 | 57.3 | 60.9 |
+| mse_baseline | mse | 0 | 0 | - | 38.64 | 0.923 | 30.9 | 45.5 | 24.9 |
+| full_pm_edge_c2 | pm_edge | 0.2 | 1.0 | 2.0 | 38.79 | 0.923 | 30.5 | 43.8 | 25.0 |
+| full_pm_noise_res_c2 | pm_noise_res | 0.2 | 0.0 | 2.0 | 38.89 | 0.929 | 30.1 | 45.1 | 23.7 |
+
+Saved outputs\comparison_full.md
+===== full_pm_edge_c2_lam2_3  01:19 =====
+device=cpu  weights=167,569  train slices=200  val slices=10  batches/epoch=250  loss=pm_edge lam=0.2 lam2=3.0 c=2.0  sigma_ref=0.00742 (30.2 HU)
+noisy input PSNR on val: 125000:41.24  62500:38.25  31250:35.21  15625:32.15
+epoch   1/30  loss 4.178e-03 (mse 2.478e-03, reg 5.949e-04)  val PSNR 125000:38.90  62500:37.28  31250:35.16  15625:32.61  (387s, total 6.5 min)  *best
+epoch   2/30  loss 1.993e-04 (mse 8.458e-05, reg 2.401e-04)  val PSNR 125000:40.15  62500:38.76  31250:36.77  15625:34.15  (383s, total 12.8 min)  *best
+epoch   3/30  loss 1.535e-04 (mse 6.606e-05, reg 1.787e-04)  val PSNR 125000:40.55  62500:39.18  31250:37.24  15625:34.66  (386s, total 19.3 min)  *best
+epoch   4/30  loss 1.313e-04 (mse 5.667e-05, reg 1.449e-04)  val PSNR 125000:41.55  62500:39.92  31250:37.71  15625:34.94  (380s, total 25.6 min)  *best
+epoch   5/30  loss 1.184e-04 (mse 5.217e-05, reg 1.256e-04)  val PSNR 125000:40.81  62500:39.52  31250:37.64  15625:35.12  (398s, total 32.3 min)
+epoch   6/30  loss 1.111e-04 (mse 4.988e-05, reg 1.110e-04)  val PSNR 125000:42.06  62500:40.50  31250:38.38  15625:35.67  (386s, total 38.7 min)  *best
+epoch   7/30  loss 1.123e-04 (mse 5.048e-05, reg 1.124e-04)  val PSNR 125000:39.35  62500:38.39  31250:36.92  15625:34.81  (363s, total 44.7 min)
+epoch   8/30  loss 1.031e-04 (mse 4.775e-05, reg 9.666e-05)  val PSNR 125000:40.59  62500:39.51  31250:37.89  15625:35.58  (382s, total 51.1 min)
+epoch   9/30  loss 9.628e-05 (mse 4.513e-05, reg 8.545e-05)  val PSNR 125000:42.45  62500:40.96  31250:38.92  15625:36.26  (394s, total 57.7 min)  *best
+epoch  10/30  loss 9.073e-05 (mse 4.315e-05, reg 7.763e-05)  val PSNR 125000:42.33  62500:40.86  31250:38.82  15625:36.17  (362s, total 63.7 min)
+epoch  11/30  loss 8.848e-05 (mse 4.257e-05, reg 7.288e-05)  val PSNR 125000:39.91  62500:39.02  31250:37.62  15625:35.53  (360s, total 69.7 min)
+epoch  12/30  loss 8.789e-05 (mse 4.355e-05, reg 6.997e-05)  val PSNR 125000:42.45  62500:41.05  31250:39.10  15625:36.51  (360s, total 75.7 min)  *best
+epoch  13/30  loss 8.254e-05 (mse 4.060e-05, reg 6.493e-05)  val PSNR 125000:42.05  62500:40.79  31250:38.99  15625:36.50  (360s, total 81.7 min)
+epoch  14/30  loss 7.997e-05 (mse 3.938e-05, reg 6.168e-05)  val PSNR 125000:41.62  62500:40.47  31250:38.80  15625:36.41  (360s, total 87.7 min)
+epoch  15/30  loss 7.910e-05 (mse 3.909e-05, reg 5.915e-05)  val PSNR 125000:41.89  62500:40.72  31250:39.02  15625:36.62  (360s, total 93.7 min)
+epoch  16/30  loss 7.660e-05 (mse 3.794e-05, reg 5.763e-05)  val PSNR 125000:42.29  62500:40.98  31250:39.14  15625:36.62  (355s, total 99.6 min)
+epoch  17/30  loss 7.374e-05 (mse 3.673e-05, reg 5.399e-05)  val PSNR 125000:42.79  62500:41.40  31250:39.49  15625:36.93  (358s, total 105.6 min)  *best
+epoch  18/30  loss 7.296e-05 (mse 3.611e-05, reg 5.287e-05)  val PSNR 125000:42.87  62500:41.43  31250:39.47  15625:36.86  (362s, total 111.6 min)  *best
+epoch  19/30  loss 7.001e-05 (mse 3.488e-05, reg 4.972e-05)  val PSNR 125000:42.79  62500:41.40  31250:39.49  15625:36.89  (362s, total 117.7 min)
+epoch  20/30  loss 6.966e-05 (mse 3.486e-05, reg 4.830e-05)  val PSNR 125000:42.49  62500:41.21  31250:39.40  15625:36.92  (363s, total 123.7 min)
+epoch  21/30  loss 6.758e-05 (mse 3.398e-05, reg 4.592e-05)  val PSNR 125000:42.80  62500:41.44  31250:39.58  15625:37.06  (366s, total 129.8 min)  *best
+epoch  22/30  loss 6.604e-05 (mse 3.313e-05, reg 4.426e-05)  val PSNR 125000:42.91  62500:41.47  31250:39.52  15625:36.94  (368s, total 135.9 min)  *best
+epoch  23/30  loss 6.669e-05 (mse 3.367e-05, reg 4.455e-05)  val PSNR 125000:42.93  62500:41.53  31250:39.63  15625:37.08  (365s, total 142.0 min)  *best
+epoch  24/30  loss 6.663e-05 (mse 3.340e-05, reg 4.394e-05)  val PSNR 125000:42.94  62500:41.54  31250:39.62  15625:37.06  (365s, total 148.1 min)
+epoch  25/30  loss 6.512e-05 (mse 3.290e-05, reg 4.273e-05)  val PSNR 125000:42.97  62500:41.56  31250:39.66  15625:37.12  (366s, total 154.2 min)  *best
+epoch  26/30  loss 6.431e-05 (mse 3.248e-05, reg 4.208e-05)  val PSNR 125000:43.01  62500:41.62  31250:39.74  15625:37.21  (371s, total 160.4 min)  *best
+epoch  27/30  loss 6.381e-05 (mse 3.217e-05, reg 4.123e-05)  val PSNR 125000:43.03  62500:41.63  31250:39.72  15625:37.18  (369s, total 166.5 min)  *best
+epoch  28/30  loss 6.426e-05 (mse 3.225e-05, reg 4.126e-05)  val PSNR 125000:43.11  62500:41.66  31250:39.73  15625:37.15  (367s, total 172.7 min)  *best
+epoch  29/30  loss 6.455e-05 (mse 3.265e-05, reg 4.169e-05)  val PSNR 125000:43.12  62500:41.68  31250:39.74  15625:37.17  (368s, total 178.8 min)  *best
+epoch  30/30  loss 6.397e-05 (mse 3.249e-05, reg 4.135e-05)  val PSNR 125000:43.14  62500:41.69  31250:39.74  15625:37.16  (365s, total 184.9 min)  *best
+Done. Best model: D:\pinn\runs\full_pm_edge_c2_lam2_3\best.pt
+Test set: 60 slices from the 10 test patients. Model: full_pm_edge_c2_lam2_3 (best.pt, epoch 30).
+
+| Dose I0 | seen in training? | input PSNR | output PSNR | input SSIM | output SSIM | input RMSE (HU) | output RMSE (HU) | output edge RMSE (HU) | output flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| 125000 | yes | 42.67 | 44.97 | 0.948 | 0.978 | 21.2 | 15.7 | 19.5 | 13.0 |
+| 62500 | no | 39.65 | 43.36 | 0.908 | 0.970 | 30.0 | 18.4 | 24.4 | 15.2 |
+| 31250 | yes | 36.63 | 41.30 | 0.846 | 0.953 | 42.5 | 22.9 | 31.7 | 18.8 |
+| 15625 | no | 33.57 | 38.67 | 0.758 | 0.919 | 60.5 | 30.9 | 43.5 | 25.5 |
+Saved runs\full_pm_edge_c2_lam2_3\test_metrics.md and runs\full_pm_edge_c2_lam2_3\test_examples.png
+### Dose 125000 (seen in training)
+
+| run | loss | lam | lam2 | c | PSNR | SSIM | RMSE (HU) | edge RMSE (HU) | flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| (noisy input) | - | - | - | - | 42.67 | 0.948 | 21.2 | 20.2 | 21.3 |
+| mse_baseline | mse | 0 | 0 | - | 44.42 | 0.977 | 16.6 | 22.2 | 13.2 |
+| full_pm_edge_c2 | pm_edge | 0.2 | 1.0 | 2.0 | 44.63 | 0.977 | 16.3 | 20.7 | 13.1 |
+| full_pm_edge_c2_lam2_3 | pm_edge | 0.2 | 3.0 | 2.0 | 44.97 | 0.978 | 15.7 | 19.5 | 13.0 |
+| full_pm_noise_res_c2 | pm_noise_res | 0.2 | 0.0 | 2.0 | 44.09 | 0.976 | 17.3 | 23.5 | 13.3 |
+
+### Dose 62500 (UNSEEN in training)
+
+| run | loss | lam | lam2 | c | PSNR | SSIM | RMSE (HU) | edge RMSE (HU) | flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| (noisy input) | - | - | - | - | 39.65 | 0.908 | 30.0 | 28.6 | 30.1 |
+| mse_baseline | mse | 0 | 0 | - | 42.99 | 0.969 | 19.2 | 26.8 | 15.3 |
+| full_pm_edge_c2 | pm_edge | 0.2 | 1.0 | 2.0 | 43.19 | 0.969 | 18.9 | 25.3 | 15.2 |
+| full_pm_edge_c2_lam2_3 | pm_edge | 0.2 | 3.0 | 2.0 | 43.36 | 0.970 | 18.4 | 24.4 | 15.2 |
+| full_pm_noise_res_c2 | pm_noise_res | 0.2 | 0.0 | 2.0 | 42.86 | 0.969 | 19.6 | 27.7 | 15.1 |
+
+### Dose 31250 (seen in training)
+
+| run | loss | lam | lam2 | c | PSNR | SSIM | RMSE (HU) | edge RMSE (HU) | flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| (noisy input) | - | - | - | - | 36.63 | 0.846 | 42.5 | 40.3 | 42.7 |
+| mse_baseline | mse | 0 | 0 | - | 41.10 | 0.954 | 23.5 | 34.0 | 18.7 |
+| full_pm_edge_c2 | pm_edge | 0.2 | 1.0 | 2.0 | 41.28 | 0.954 | 23.1 | 32.3 | 18.7 |
+| full_pm_edge_c2_lam2_3 | pm_edge | 0.2 | 3.0 | 2.0 | 41.30 | 0.953 | 22.9 | 31.7 | 18.8 |
+| full_pm_noise_res_c2 | pm_noise_res | 0.2 | 0.0 | 2.0 | 41.16 | 0.956 | 23.4 | 34.3 | 18.1 |
+
+### Dose 15625 (UNSEEN in training)
+
+| run | loss | lam | lam2 | c | PSNR | SSIM | RMSE (HU) | edge RMSE (HU) | flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| (noisy input) | - | - | - | - | 33.57 | 0.758 | 60.5 | 57.3 | 60.9 |
+| mse_baseline | mse | 0 | 0 | - | 38.64 | 0.923 | 30.9 | 45.5 | 24.9 |
+| full_pm_edge_c2 | pm_edge | 0.2 | 1.0 | 2.0 | 38.79 | 0.923 | 30.5 | 43.8 | 25.0 |
+| full_pm_edge_c2_lam2_3 | pm_edge | 0.2 | 3.0 | 2.0 | 38.67 | 0.919 | 30.9 | 43.5 | 25.5 |
+| full_pm_noise_res_c2 | pm_noise_res | 0.2 | 0.0 | 2.0 | 38.89 | 0.929 | 30.1 | 45.1 | 23.7 |
+
+Saved outputs\comparison_full.md
+FULL RUNS DONE 04:26
