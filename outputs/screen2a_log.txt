@@ -1,0 +1,43 @@
+﻿===== screen_pm_noise_res_lam05  11:59 =====
+device=cpu  weights=167,569  train slices=200  val slices=5  batches/epoch=125  loss=pm_noise_res lam=0.5 c=1.0  sigma_ref=0.00742 (30.2 HU)
+noisy input PSNR on val: 125000:41.33  62500:38.31  31250:35.29  15625:32.23
+epoch   1/8  loss 6.346e-03 (mse 6.132e-03, reg 4.278e-04)  val PSNR 125000:36.39  62500:35.13  31250:33.47  15625:31.39  (196s, total 3.3 min)  *best
+epoch   2/8  loss 2.405e-04 (mse 1.436e-04, reg 1.939e-04)  val PSNR 125000:39.04  62500:37.55  31250:35.59  15625:33.12  (177s, total 6.2 min)  *best
+epoch   3/8  loss 1.767e-04 (mse 9.989e-05, reg 1.537e-04)  val PSNR 125000:39.82  62500:38.37  31250:36.41  15625:33.85  (188s, total 9.4 min)  *best
+epoch   4/8  loss 1.484e-04 (mse 8.415e-05, reg 1.285e-04)  val PSNR 125000:40.02  62500:38.59  31250:36.68  15625:34.18  (185s, total 12.4 min)  *best
+epoch   5/8  loss 1.379e-04 (mse 7.773e-05, reg 1.202e-04)  val PSNR 125000:40.22  62500:38.75  31250:36.80  15625:34.25  (178s, total 15.4 min)  *best
+epoch   6/8  loss 1.279e-04 (mse 7.163e-05, reg 1.126e-04)  val PSNR 125000:40.65  62500:39.13  31250:37.13  15625:34.55  (177s, total 18.4 min)  *best
+epoch   7/8  loss 1.201e-04 (mse 6.773e-05, reg 1.047e-04)  val PSNR 125000:40.83  62500:39.30  31250:37.26  15625:34.66  (177s, total 21.3 min)  *best
+epoch   8/8  loss 1.191e-04 (mse 6.680e-05, reg 1.046e-04)  val PSNR 125000:40.99  62500:39.37  31250:37.24  15625:34.56  (181s, total 24.3 min)  *best
+Done. Best model: D:\pinn\runs\screen_pm_noise_res_lam05\best.pt
+Test set: 60 slices from the 10 test patients. Model: screen_pm_noise_res_lam05 (best.pt, epoch 8).
+
+| Dose I0 | seen in training? | input PSNR | output PSNR | input SSIM | output SSIM | input RMSE (HU) | output RMSE (HU) | output edge RMSE (HU) | output flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| 125000 | yes | 42.67 | 41.56 | 0.948 | 0.966 | 21.2 | 22.7 | 38.8 | 15.9 |
+| 62500 | no | 39.65 | 40.15 | 0.908 | 0.950 | 30.0 | 25.8 | 43.0 | 18.9 |
+| 31250 | yes | 36.63 | 38.22 | 0.846 | 0.920 | 42.5 | 31.3 | 50.0 | 23.9 |
+| 15625 | no | 33.57 | 35.74 | 0.758 | 0.862 | 60.5 | 41.0 | 61.9 | 33.1 |
+Saved runs\screen_pm_noise_res_lam05\test_metrics.md and runs\screen_pm_noise_res_lam05\test_examples.png
+===== screen_pm_noise_res_c2  12:26 =====
+device=cpu  weights=167,569  train slices=200  val slices=5  batches/epoch=125  loss=pm_noise_res lam=0.2 lam2=0.0 c=2.0  sigma_ref=0.00742 (30.2 HU)
+noisy input PSNR on val: 125000:41.33  62500:38.31  31250:35.29  15625:32.23
+epoch   1/8  loss 6.279e-03 (mse 6.072e-03, reg 1.033e-03)  val PSNR 125000:36.89  62500:35.63  31250:33.95  15625:31.79  (184s, total 3.1 min)  *best
+epoch   2/8  loss 2.000e-04 (mse 1.367e-04, reg 3.163e-04)  val PSNR 125000:38.94  62500:37.57  31250:35.68  15625:33.24  (185s, total 6.2 min)  *best
+epoch   3/8  loss 1.484e-04 (mse 9.899e-05, reg 2.469e-04)  val PSNR 125000:40.03  62500:38.56  31250:36.54  15625:33.91  (185s, total 9.2 min)  *best
+epoch   4/8  loss 1.250e-04 (mse 8.346e-05, reg 2.076e-04)  val PSNR 125000:39.99  62500:38.63  31250:36.75  15625:34.21  (185s, total 12.3 min)  *best
+epoch   5/8  loss 1.129e-04 (mse 7.463e-05, reg 1.915e-04)  val PSNR 125000:40.63  62500:39.12  31250:37.08  15625:34.39  (185s, total 15.4 min)  *best
+epoch   6/8  loss 1.061e-04 (mse 6.985e-05, reg 1.814e-04)  val PSNR 125000:40.74  62500:39.26  31250:37.27  15625:34.63  (185s, total 18.5 min)  *best
+epoch   7/8  loss 1.002e-04 (mse 6.622e-05, reg 1.701e-04)  val PSNR 125000:40.89  62500:39.40  31250:37.37  15625:34.71  (185s, total 21.6 min)  *best
+epoch   8/8  loss 9.919e-05 (mse 6.526e-05, reg 1.697e-04)  val PSNR 125000:41.07  62500:39.48  31250:37.36  15625:34.61  (186s, total 24.7 min)  *best
+Done. Best model: D:\pinn\runs\screen_pm_noise_res_c2\best.pt
+Test set: 60 slices from the 10 test patients. Model: screen_pm_noise_res_c2 (best.pt, epoch 8).
+
+| Dose I0 | seen in training? | input PSNR | output PSNR | input SSIM | output SSIM | input RMSE (HU) | output RMSE (HU) | output edge RMSE (HU) | output flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| 125000 | yes | 42.67 | 41.57 | 0.948 | 0.965 | 21.2 | 22.5 | 36.6 | 16.2 |
+| 62500 | no | 39.65 | 40.20 | 0.908 | 0.950 | 30.0 | 25.5 | 41.0 | 18.9 |
+| 31250 | yes | 36.63 | 38.30 | 0.846 | 0.920 | 42.5 | 30.8 | 48.2 | 23.6 |
+| 15625 | no | 33.57 | 35.81 | 0.758 | 0.863 | 60.5 | 40.6 | 60.4 | 32.7 |
+Saved runs\screen_pm_noise_res_c2\test_metrics.md and runs\screen_pm_noise_res_c2\test_examples.png
+ROUND 2A DONE 12:53
