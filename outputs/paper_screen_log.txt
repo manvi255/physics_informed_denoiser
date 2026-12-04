@@ -1,0 +1,105 @@
+===== screen_pm_edge_c2_lam2_3  16:14 =====
+device=cpu  weights=167,569  train slices=200  val slices=5  batches/epoch=125  loss=pm_edge lam=0.2 lam2=3.0 c=2.0  sigma_ref=0.00742 (30.2 HU)
+noisy input PSNR on val: 125000:41.33  62500:38.31  31250:35.29  15625:32.23
+epoch   1/8  loss 8.076e-03 (mse 4.835e-03, reg 8.756e-04)  val PSNR 125000:38.02  62500:36.38  31250:34.32  15625:31.85  (180s, total 3.0 min)  *best
+epoch   2/8  loss 2.817e-04 (mse 1.221e-04, reg 3.155e-04)  val PSNR 125000:39.45  62500:37.63  31250:35.36  15625:32.70  (188s, total 6.1 min)  *best
+epoch   3/8  loss 2.221e-04 (mse 9.349e-05, reg 2.698e-04)  val PSNR 125000:40.77  62500:38.76  31250:36.29  15625:33.44  (188s, total 9.3 min)  *best
+epoch   4/8  loss 1.827e-04 (mse 7.743e-05, reg 2.200e-04)  val PSNR 125000:40.64  62500:38.87  31250:36.60  15625:33.81  (189s, total 12.4 min)  *best
+epoch   5/8  loss 1.645e-04 (mse 6.946e-05, reg 1.988e-04)  val PSNR 125000:41.38  62500:39.48  31250:37.04  15625:34.12  (192s, total 15.6 min)  *best
+epoch   6/8  loss 1.553e-04 (mse 6.514e-05, reg 1.856e-04)  val PSNR 125000:41.50  62500:39.67  31250:37.30  15625:34.38  (193s, total 18.9 min)  *best
+epoch   7/8  loss 1.476e-04 (mse 6.099e-05, reg 1.713e-04)  val PSNR 125000:41.67  62500:39.81  31250:37.42  15625:34.49  (192s, total 22.0 min)  *best
+epoch   8/8  loss 1.447e-04 (mse 6.011e-05, reg 1.699e-04)  val PSNR 125000:41.71  62500:39.78  31250:37.32  15625:34.36  (190s, total 25.2 min)
+Done. Best model: D:\pinn\runs\screen_pm_edge_c2_lam2_3\best.pt
+Test set: 60 slices from the 10 test patients. Model: screen_pm_edge_c2_lam2_3 (best.pt, epoch 7).
+
+| Dose I0 | seen in training? | input PSNR | output PSNR | input SSIM | output SSIM | input RMSE (HU) | output RMSE (HU) | output edge RMSE (HU) | output flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| 125000 | yes | 42.67 | 42.41 | 0.948 | 0.960 | 21.2 | 20.7 | 27.7 | 16.7 |
+| 62500 | no | 39.65 | 40.72 | 0.908 | 0.943 | 30.0 | 24.2 | 33.1 | 19.8 |
+| 31250 | yes | 36.63 | 38.52 | 0.846 | 0.911 | 42.5 | 30.4 | 41.7 | 25.2 |
+| 15625 | no | 33.57 | 35.79 | 0.758 | 0.850 | 60.5 | 41.3 | 55.6 | 35.2 |
+Saved runs\screen_pm_edge_c2_lam2_3\test_metrics.md and runs\screen_pm_edge_c2_lam2_3\test_examples.png
+===== screen_pm_edge_exp_lam2_3  16:42 =====
+device=cpu  weights=167,569  train slices=200  val slices=5  batches/epoch=125  loss=pm_edge_exp lam=0.2 lam2=3.0 c=2.0  sigma_ref=0.00742 (30.2 HU)
+noisy input PSNR on val: 125000:41.33  62500:38.31  31250:35.29  15625:32.23
+epoch   1/8  loss 7.967e-03 (mse 4.777e-03, reg 6.588e-04)  val PSNR 125000:37.55  62500:35.98  31250:34.01  15625:31.64  (193s, total 3.2 min)  *best
+epoch   2/8  loss 2.836e-04 (mse 1.238e-04, reg 3.001e-04)  val PSNR 125000:39.69  62500:37.79  31250:35.45  15625:32.74  (197s, total 6.5 min)  *best
+epoch   3/8  loss 2.227e-04 (mse 9.346e-05, reg 2.564e-04)  val PSNR 125000:40.82  62500:38.83  31250:36.38  15625:33.53  (195s, total 9.8 min)  *best
+epoch   4/8  loss 1.800e-04 (mse 7.685e-05, reg 2.038e-04)  val PSNR 125000:40.98  62500:39.12  31250:36.78  15625:33.94  (193s, total 13.0 min)  *best
+epoch   5/8  loss 1.620e-04 (mse 6.887e-05, reg 1.862e-04)  val PSNR 125000:41.44  62500:39.50  31250:37.06  15625:34.14  (197s, total 16.3 min)  *best
+epoch   6/8  loss 1.533e-04 (mse 6.489e-05, reg 1.750e-04)  val PSNR 125000:41.59  62500:39.70  31250:37.30  15625:34.39  (200s, total 19.6 min)  *best
+epoch   7/8  loss 1.460e-04 (mse 6.086e-05, reg 1.614e-04)  val PSNR 125000:41.75  62500:39.84  31250:37.42  15625:34.50  (197s, total 22.9 min)  *best
+epoch   8/8  loss 1.432e-04 (mse 6.005e-05, reg 1.605e-04)  val PSNR 125000:41.81  62500:39.82  31250:37.34  15625:34.39  (194s, total 26.1 min)
+Done. Best model: D:\pinn\runs\screen_pm_edge_exp_lam2_3\best.pt
+Test set: 60 slices from the 10 test patients. Model: screen_pm_edge_exp_lam2_3 (best.pt, epoch 7).
+
+| Dose I0 | seen in training? | input PSNR | output PSNR | input SSIM | output SSIM | input RMSE (HU) | output RMSE (HU) | output edge RMSE (HU) | output flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| 125000 | yes | 42.67 | 42.53 | 0.948 | 0.965 | 21.2 | 20.4 | 28.4 | 16.3 |
+| 62500 | no | 39.65 | 40.77 | 0.908 | 0.946 | 30.0 | 24.1 | 33.7 | 19.6 |
+| 31250 | yes | 36.63 | 38.52 | 0.846 | 0.913 | 42.5 | 30.4 | 42.1 | 25.4 |
+| 15625 | no | 33.57 | 35.80 | 0.758 | 0.851 | 60.5 | 41.4 | 55.8 | 35.4 |
+Saved runs\screen_pm_edge_exp_lam2_3\test_metrics.md and runs\screen_pm_edge_exp_lam2_3\test_examples.png
+===== screen_pm_edge_hist_lam2_3  17:10 =====
+device=cpu  weights=167,569  train slices=200  val slices=5  batches/epoch=125  loss=pm_edge_hist lam=0.2 lam2=3.0 c=2.0  sigma_ref=0.00742 (30.2 HU)
+noisy input PSNR on val: 125000:41.33  62500:38.31  31250:35.29  15625:32.23
+epoch   1/8  loss 7.591e-03 (mse 5.138e-03, reg 9.646e-04)  val PSNR 125000:37.95  62500:36.24  31250:34.14  15625:31.67  (195s, total 3.3 min)  *best
+epoch   2/8  loss 2.628e-04 (mse 1.244e-04, reg 2.998e-04)  val PSNR 125000:38.85  62500:37.00  31250:34.79  15625:32.22  (183s, total 6.3 min)  *best
+epoch   3/8  loss 2.017e-04 (mse 9.212e-05, reg 2.536e-04)  val PSNR 125000:40.20  62500:38.28  31250:35.95  15625:33.19  (186s, total 9.4 min)  *best
+epoch   4/8  loss 1.685e-04 (mse 7.509e-05, reg 2.176e-04)  val PSNR 125000:40.46  62500:38.69  31250:36.43  15625:33.65  (183s, total 12.4 min)  *best
+epoch   5/8  loss 1.511e-04 (mse 6.692e-05, reg 1.957e-04)  val PSNR 125000:41.25  62500:39.41  31250:37.04  15625:34.13  (177s, total 15.4 min)  *best
+epoch   6/8  loss 1.431e-04 (mse 6.311e-05, reg 1.837e-04)  val PSNR 125000:41.52  62500:39.68  31250:37.31  15625:34.37  (165s, total 18.1 min)  *best
+epoch   7/8  loss 1.358e-04 (mse 5.923e-05, reg 1.745e-04)  val PSNR 125000:41.72  62500:39.83  31250:37.44  15625:34.50  (171s, total 21.0 min)  *best
+epoch   8/8  loss 1.342e-04 (mse 5.869e-05, reg 1.712e-04)  val PSNR 125000:41.81  62500:39.85  31250:37.39  15625:34.40  (158s, total 23.6 min)  *best
+Done. Best model: D:\pinn\runs\screen_pm_edge_hist_lam2_3\best.pt
+Test set: 60 slices from the 10 test patients. Model: screen_pm_edge_hist_lam2_3 (best.pt, epoch 8).
+
+| Dose I0 | seen in training? | input PSNR | output PSNR | input SSIM | output SSIM | input RMSE (HU) | output RMSE (HU) | output edge RMSE (HU) | output flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| 125000 | yes | 42.67 | 42.69 | 0.948 | 0.967 | 21.2 | 20.1 | 29.5 | 15.7 |
+| 62500 | no | 39.65 | 40.88 | 0.908 | 0.949 | 30.0 | 23.8 | 34.6 | 19.2 |
+| 31250 | yes | 36.63 | 38.56 | 0.846 | 0.913 | 42.5 | 30.4 | 42.8 | 25.3 |
+| 15625 | no | 33.57 | 35.73 | 0.758 | 0.847 | 60.5 | 42.2 | 56.0 | 36.6 |
+Saved runs\screen_pm_edge_hist_lam2_3\test_metrics.md and runs\screen_pm_edge_hist_lam2_3\test_examples.png
+### Dose 125000 (seen in training)
+
+| run | loss | lam | lam2 | c | PSNR | SSIM | RMSE (HU) | edge RMSE (HU) | flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| (noisy input) | - | - | - | - | 42.67 | 0.948 | 21.2 | 20.2 | 21.3 |
+| mse_baseline | mse | 0 | 0 | - | 44.42 | 0.977 | 16.6 | 22.2 | 13.2 |
+| screen_pm_edge_c2_lam2_3 | pm_edge | 0.2 | 3.0 | 2.0 | 42.41 | 0.960 | 20.7 | 27.7 | 16.7 |
+| screen_pm_edge_exp_lam2_3 | pm_edge_exp | 0.2 | 3.0 | 2.0 | 42.53 | 0.965 | 20.4 | 28.4 | 16.3 |
+| screen_pm_edge_hist_lam2_3 | pm_edge_hist | 0.2 | 3.0 | 2.0 | 42.69 | 0.967 | 20.1 | 29.5 | 15.7 |
+
+### Dose 62500 (UNSEEN in training)
+
+| run | loss | lam | lam2 | c | PSNR | SSIM | RMSE (HU) | edge RMSE (HU) | flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| (noisy input) | - | - | - | - | 39.65 | 0.908 | 30.0 | 28.6 | 30.1 |
+| mse_baseline | mse | 0 | 0 | - | 42.99 | 0.969 | 19.2 | 26.8 | 15.3 |
+| screen_pm_edge_c2_lam2_3 | pm_edge | 0.2 | 3.0 | 2.0 | 40.72 | 0.943 | 24.2 | 33.1 | 19.8 |
+| screen_pm_edge_exp_lam2_3 | pm_edge_exp | 0.2 | 3.0 | 2.0 | 40.77 | 0.946 | 24.1 | 33.7 | 19.6 |
+| screen_pm_edge_hist_lam2_3 | pm_edge_hist | 0.2 | 3.0 | 2.0 | 40.88 | 0.949 | 23.8 | 34.6 | 19.2 |
+
+### Dose 31250 (seen in training)
+
+| run | loss | lam | lam2 | c | PSNR | SSIM | RMSE (HU) | edge RMSE (HU) | flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| (noisy input) | - | - | - | - | 36.63 | 0.846 | 42.5 | 40.3 | 42.7 |
+| mse_baseline | mse | 0 | 0 | - | 41.10 | 0.954 | 23.5 | 34.0 | 18.7 |
+| screen_pm_edge_c2_lam2_3 | pm_edge | 0.2 | 3.0 | 2.0 | 38.52 | 0.911 | 30.4 | 41.7 | 25.2 |
+| screen_pm_edge_exp_lam2_3 | pm_edge_exp | 0.2 | 3.0 | 2.0 | 38.52 | 0.913 | 30.4 | 42.1 | 25.4 |
+| screen_pm_edge_hist_lam2_3 | pm_edge_hist | 0.2 | 3.0 | 2.0 | 38.56 | 0.913 | 30.4 | 42.8 | 25.3 |
+
+### Dose 15625 (UNSEEN in training)
+
+| run | loss | lam | lam2 | c | PSNR | SSIM | RMSE (HU) | edge RMSE (HU) | flat RMSE (HU) |
+|---|---|---|---|---|---|---|---|---|---|
+| (noisy input) | - | - | - | - | 33.57 | 0.758 | 60.5 | 57.3 | 60.9 |
+| mse_baseline | mse | 0 | 0 | - | 38.64 | 0.923 | 30.9 | 45.5 | 24.9 |
+| screen_pm_edge_c2_lam2_3 | pm_edge | 0.2 | 3.0 | 2.0 | 35.79 | 0.850 | 41.3 | 55.6 | 35.2 |
+| screen_pm_edge_exp_lam2_3 | pm_edge_exp | 0.2 | 3.0 | 2.0 | 35.80 | 0.851 | 41.4 | 55.8 | 35.4 |
+| screen_pm_edge_hist_lam2_3 | pm_edge_hist | 0.2 | 3.0 | 2.0 | 35.73 | 0.847 | 42.2 | 56.0 | 36.6 |
+
+Saved outputs\comparison_paper_screen.md
+PAPER SCREEN DONE 17:36
