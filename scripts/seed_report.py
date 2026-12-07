@@ -1,14 +1,8 @@
-r"""Is the gain real or luck? Mean over seeds, seed-to-seed spread and confidence intervals.
+r"""Seed spread and patient-bootstrap confidence intervals.
 
-Each group is one method trained with several seeds; every run must already have
-runs\<name>\test_all_per_slice.csv (scripts\eval_test_all.py). For every metric and dose:
-  - mean over the 687 test slices for each seed, then mean +- std over the seeds,
-  - the difference OURS - BASELINE per slice (each method averaged over its seeds),
-    with a 95% confidence interval from a bootstrap over the 10 test PATIENTS
-    (patients, not slices, are the independent units),
-  - how many seed pairs (seed k vs seed k) the comparison method wins.
+Per metric and dose: mean +- std over seeds, per-slice difference to the baseline with a
+95% CI from a bootstrap over the 10 test patients, and seed pairs won.
 
-Usage (from D:\pinn):
     python scripts\seed_report.py --base "MSE=runs\mse_baseline,runs\full_mse_s1" ^
                                   --comp "Ours=runs\full_pm_edge_c2_lam2_3,runs\full_pm_edge_c2_lam2_3_s1"
 """

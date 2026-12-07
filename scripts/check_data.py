@@ -1,8 +1,7 @@
-r"""Step 1: open the dataset and look at it.
+r"""Load a few slices and save a preview.
 
-Usage (Windows, from D:\pinn):
     python scripts\check_data.py --data-dir data
-    python scripts\check_data.py --phantom        # test without the dataset
+    python scripts\check_data.py --phantom
 """
 import argparse
 from pathlib import Path

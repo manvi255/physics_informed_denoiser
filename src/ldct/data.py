@@ -1,4 +1,4 @@
-"""Loading clean CT slices (LoDoPaB-CT ground truth) or a stand-in phantom."""
+"""Clean LoDoPaB-CT slices (zip or extracted HDF5) and a test phantom."""
 from __future__ import annotations
 
 import io
@@ -71,10 +71,7 @@ def count_slices(data_dir) -> int:
 
 
 def phantom_slice(seed: int = 0) -> np.ndarray:
-    """Stand-in test image (Shepp-Logan + a few small faint 'nodules').
-
-    ONLY for testing the code when the real dataset is not available.
-    """
+    """Shepp-Logan phantom with a few faint spots, for code tests only."""
     from skimage.data import shepp_logan_phantom
     from skimage.transform import resize
     rng = np.random.default_rng(seed)

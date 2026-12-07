@@ -1,23 +1,13 @@
-"""Simplified parallel-beam CT physics: clean image -> low-dose noisy image.
+"""CT physics simulator: clean slice -> low-dose noisy slice.
 
-Pipeline (this is the part to explain in an interview):
+1. Pixel values (0..1) are attenuation; 1.0 = MU_MAX (~3071 HU).
+2. Radon transform -> sinogram of line integrals p.
+3. Beer-Lambert: expected photons N = I0 * exp(-p), I0 = dose.
+4. Poisson photon counting.
+5. -log(counts / I0), then FBP -> noisy image.
 
-  1. Image x (values 0..1) is a *normalised attenuation* map. Value 1.0 means
-     the largest attenuation in the dataset (MU_MAX, ~3071 HU).
-  2. Forward projection (Radon transform) gives line integrals p = sum of
-     attenuation along each X-ray path -> the "sinogram".
-  3. Beer-Lambert law: the expected number of photons reaching a detector is
-         N = I0 * exp(-p)          (I0 = photons sent per ray = the "dose")
-  4. Photon counting is random: the measured count is Poisson(N).
-     Fewer photons (small I0) -> relatively more noise ("quantum mottle").
-  5. Take -log(count / I0) to get a noisy sinogram, then reconstruct with
-     filtered back-projection (FBP) to get the noisy low-dose image.
-
-Constants follow the LoDoPaB-CT paper (Leuschner et al., 2019): 362x362 images
-covering about 0.26 m, mu_max = 81.36 / m. Pixel size is derived from that
-geometry, so it is approximate. Simplifications: parallel beam, no detector
-electronic noise, no beam hardening, fewer angles than LoDoPaB (speed). Doses are set relative to a routine dose of
-1e6 photons per ray (see DOSE_FRACTIONS); LoDoPaB's I0=4096 gives ~500 HU of noise.
+Geometry from LoDoPaB-CT (Leuschner et al. 2019): 362x362, ~0.26 m field of view,
+mu_max = 81.36 / m. Parallel beam, 360 angles, no electronic noise, no beam hardening.
 """
 from __future__ import annotations
 
@@ -48,11 +38,7 @@ def forward_project(x: np.ndarray, angles: np.ndarray) -> np.ndarray:
 
 def add_poisson_noise(sino: np.ndarray, i0: float, rng: np.random.Generator,
                       min_count: float = 0.1) -> np.ndarray:
-    """Beer-Lambert + Poisson photon counting -> noisy sinogram.
-
-    A count of 0 (photon starvation) would give log(0), so it is replaced by
-    `min_count`, the same trick the LoDoPaB paper uses.
-    """
+    """Beer-Lambert + Poisson counts -> noisy sinogram. Zero counts -> min_count (as in LoDoPaB)."""
     expected = i0 * np.exp(-sino)
     counts = rng.poisson(expected).astype(np.float64)
     counts = np.maximum(counts, min_count)
@@ -78,13 +64,10 @@ def simulate_low_dose(x: np.ndarray, i0: float, angles: np.ndarray,
 def noise_std_map(sino_clean: np.ndarray, i0: float, angles: np.ndarray,
                   rng: np.random.Generator, blur_sigma: float = 5.0,
                   size: int = IMG_SIZE) -> np.ndarray:
-    """Per-pixel noise standard deviation sigma(x) at dose i0.
+    """Per-pixel noise std sigma(x) at dose i0.
 
-    Idea: two independent noisy copies r1, r2 of the same scan share the same
-    anatomy but have different noise. d = (r1 - r2)/sqrt(2) is pure noise with
-    the same variance as one copy. Local RMS of d (blurred squared noise, then
-    square root) is the noise std at each pixel. This map is what sets the
-    Perona-Malik edge threshold kappa(x) = c * sigma(x) in my loss.
+    (r1 - r2) / sqrt(2) of two noisy copies is pure noise; its local RMS is sigma(x).
+    Sets kappa(x) = c * sigma(x) in the loss.
     """
     r1 = fbp(add_poisson_noise(sino_clean, i0, rng), angles, size)
     r2 = fbp(add_poisson_noise(sino_clean, i0, rng), angles, size)

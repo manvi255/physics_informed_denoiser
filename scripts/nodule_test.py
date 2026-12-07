@@ -1,21 +1,10 @@
-r"""Nodule test: does denoising keep small, faint lung nodules visible?
+r"""Synthetic nodule test: are small faint lung nodules kept?
 
-1. Take test-patient slices (never used in training) and insert synthetic nodules into the LUNG:
-   round, soft-edged discs of 3, 5 or 8 mm diameter, 100, 250 or 500 HU brighter than the lung
-   around them (faint ground-glass -> part-solid). 3 nodules per slice, kept away from lung walls.
-2. Re-scan each slice with the same physics simulator (4 doses) -> noisy images with nodules.
-3. Run every model and measure, per nodule and dose:
-   - contrast recovery CR = (nodule minus surrounding lung) in the output / the same in the clean
-     image  (1 = nodule kept at full contrast, < 1 = washed out by smoothing)
-   - CNR = output nodule contrast / noise (std) in the surrounding lung ring (visibility)
-   - nodule RMSE (HU) inside the nodule and a 2-pixel margin
-4. Report means per method (seeds averaged), by dose and by nodule size/contrast, and
-   OURS - MSE with 95% CIs from a bootstrap over the 10 test patients.
+Three soft-edged nodules per test slice (3/5/8 mm, +100/+250/+500 HU) inserted in the lung,
+re-scanned at 4 doses. Per nodule: contrast recovery CR (1 = full contrast), CNR against
+the surrounding lung, and RMSE in HU. Patient-bootstrap CIs vs the baseline. Cached.
 
-SAFE TO STOP: the simulated set (sim\nodules.npz) and each run's scores are cached and skipped.
-
-Usage (from D:\pinn):
-    python scripts\nodule_test.py --base "MSE=runs\mse_baseline,runs\full_mse_s1" --comp "Ours=runs\full_pm_edge_c2_lam2_3,..."
+    python scripts\nodule_test.py --base "MSE=runs\mse_baseline" --comp "Ours=runs\full_pm_edge_c2_lam2_3"
 """
 import argparse
 import csv
@@ -32,7 +21,7 @@ from scipy.ndimage import binary_erosion, binary_fill_holes, gaussian_filter
 from ldct import data as D
 from ldct import metrics as M
 from ldct import physics as P
-from ldct.model import DnCNN, pick_device
+from ldct.model import build_model, pick_device
 
 DOSES = [125000, 62500, 31250, 15625]
 UNSEEN = {62500, 15625}
@@ -193,7 +182,7 @@ def main():
                 predict = lambda x: x
             else:
                 ck = torch.load(Path(r) / "best.pt", map_location=device)
-                model = DnCNN(**ck["config"]).to(device).eval(); model.load_state_dict(ck["model"])
+                model = build_model(ck["config"]).to(device).eval(); model.load_state_dict(ck["model"])
                 predict = lambda x, m=model: m(torch.from_numpy(x)[None, None].to(device))[0, 0].detach().cpu().numpy()
             with torch.no_grad():
                 score(out, predict, z, table)

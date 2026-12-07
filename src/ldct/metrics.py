@@ -1,10 +1,7 @@
-"""Image quality numbers: PSNR, SSIM and noise-like error in HU.
+"""PSNR, SSIM and RMSE in HU (whole body, edge pixels, flat pixels).
 
-PSNR and SSIM use data_range = max - min of the clean image, the convention of
-the LoDoPaB-CT benchmark (Leuschner et al. 2021). RMSE is also reported in
-Hounsfield units inside the body, which is easier to relate to CT practice, and
-split into EDGE pixels and FLAT pixels: an over-smoothing loss shows up as a low
-flat error but a high edge error.
+data_range = clean max - min, as in the LoDoPaB benchmark. Over-smoothing shows up as a
+low flat error with a high edge error.
 """
 from __future__ import annotations
 
@@ -22,8 +19,7 @@ def _rmse_hu(pred, clean, mask) -> float:
 
 
 def edge_flat_masks(clean: np.ndarray, body_thresh: float = 0.15, edge_frac: float = 0.10):
-    """Split the body into EDGE pixels (the 10% with the steepest clean-image gradient:
-    organ borders, vessels, bone edges) and FLAT pixels (the 50% with the gentlest)."""
+    """Edge = top 10% clean gradient inside the body; flat = bottom 50%."""
     g = np.hypot(*np.gradient(gaussian_filter(clean, 1.0)))
     body = clean > body_thresh
     if not body.any():

@@ -1,9 +1,6 @@
-r"""Measure noise (in Hounsfield units, HU) for different doses and FBP filters.
+r"""Noise in HU for several doses and FBP filters, used to choose the doses.
 
-Goal: pick doses that look like realistic low-dose CT (roughly 30-100 HU noise),
-not 800 HU. Usage:
     python scripts\calibrate_dose.py --data-dir data --slices 0 40 80
-    python scripts\calibrate_dose.py --phantom
 """
 import argparse
 

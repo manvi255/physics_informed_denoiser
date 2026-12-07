@@ -1,12 +1,8 @@
-r"""Phase 4: put the test scores of several runs side by side.
+r"""Test scores of several runs side by side, one table per dose.
 
-Reads runs\<name>\test_metrics.json (written by evaluate.py) for every run given
-and prints one table per dose: PSNR, SSIM, overall / edge / flat error in HU.
+    python scripts\compare_runs.py runs\mse_baseline runs\screen_*
 
-Usage (from D:\pinn):
-    python scripts\compare_runs.py runs\screen_mse runs\screen_pm_noise runs\screen_tv
-    python scripts\compare_runs.py runs\screen_*          (all screening runs)
-Writes outputs\comparison.md as well.
+Writes outputs\comparison.md.
 """
 import argparse
 import glob

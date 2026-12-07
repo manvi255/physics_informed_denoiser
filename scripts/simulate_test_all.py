@@ -1,13 +1,7 @@
-r"""Simulate ALL test-patient slices (687 slices, 10 patients) for a larger, more reliable test.
+r"""Simulate all 687 test slices (10 patients) at 4 doses, in chunks of 50.
 
-The original test file sim\test.npz holds 60 slices. This script simulates every slice of
-the test patients at all 4 doses, in chunks of 50 slices (sim\test_all\chunk_00.npz, ...),
-so memory stays small. Noise maps are not needed for testing, so they are skipped
-(about 3x faster than simulate_dataset.py).
+No noise maps (not needed for testing). Finished chunks are skipped on rerun.
 
-SAFE TO STOP: finished chunks are skipped when you run it again.
-
-Usage (from D:\pinn):
     python scripts\simulate_test_all.py --data-dir data --workers 2
 """
 import argparse

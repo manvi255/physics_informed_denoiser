@@ -1,8 +1,5 @@
-# Is the gain real or luck?  (1) simulate ALL 687 test slices, (2) score the existing models on
-# them, (3) train MSE and my best loss with 2 more random seeds each, scoring each new model,
-# (4) after every step, rebuild outputs\seeds_report.md (means, seed spread, 95% CIs).
-# Run from D:\pinn:   powershell -ExecutionPolicy Bypass -File scripts\seeds_pipeline.ps1
-# SAFE TO STOP: rerun it. Finished chunks / scores are skipped, training resumes from checkpoint.
+# Seeds: score all 687 test slices, train 2 more seeds of MSE and pm_edge,
+# rebuild outputs\seeds_report.md after each step. Resumable.
 $py = ".venv\Scripts\python.exe"
 function Report {
     $mse  = (@("runs\mse_baseline") + (Get-ChildItem runs -Directory -Filter "full_mse_s*" | Where-Object { Test-Path "$($_.FullName)\test_all_per_slice.csv" } | ForEach-Object { "runs\$($_.Name)" })) -join ","

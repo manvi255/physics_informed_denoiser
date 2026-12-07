@@ -1,6 +1,4 @@
-# Phase 4 screening round 2b: the noise-calibrated EDGE-FIDELITY term, its fixed-threshold
-# control, and the full combination (PM residual + edge term). Same short schedule as before.
-# Run from D:\pinn:   powershell -ExecutionPolicy Bypass -File scripts\screen_round2b.ps1
+# Screening round 2b: edge term, its fixed-threshold control, and PM + edge.
 $py = ".venv\Scripts\python.exe"
 $common = @("--epochs", "8", "--patches", "4000", "--val-slices", "5")
 $runs = @(

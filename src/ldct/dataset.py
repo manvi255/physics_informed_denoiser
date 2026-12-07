@@ -1,8 +1,6 @@
-"""Training data from the simulated files sim/train.npz, sim/val.npz, sim/test.npz.
+"""Simulated training data (sim/*.npz) and random patch sampling.
 
-Each file holds, per slice: clean_fbp (the training target), noisy_<I0> and
-map_<I0> (noise std map) for each dose. Everything is loaded into memory once
-(float16, a few hundred MB) and cut into random patches on the fly.
+Per slice: clean_fbp (target), noisy_<I0> and map_<I0> for every dose. Loaded once as float16.
 """
 from __future__ import annotations
 
@@ -31,12 +29,9 @@ def load_split(sim_dir, split: str, doses, max_slices: int | None = None) -> dic
 
 
 class PatchDataset(Dataset):
-    """Random patches: (noisy, clean, noise_map), each a (1, P, P) float32 tensor.
+    """Random (noisy, clean, noise_map) patches, each (1, P, P).
 
-    Every item picks a random slice, a random TRAINING dose and a random
-    position, then a random flip/rotation (the anatomy can appear in any
-    orientation, so this gives 8x more variety for free). Patches that are
-    almost all air outside the body are re-drawn, since they teach nothing.
+    Random slice, training dose, position and flip/rotation; mostly-air patches are redrawn.
     """
 
     def __init__(self, data: dict, doses, patch: int = 64, n_items: int = 8000, seed: int = 0):

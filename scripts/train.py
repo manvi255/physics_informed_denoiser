@@ -1,21 +1,12 @@
-r"""Phase 3: train the denoising network.
+r"""Train a denoiser on random 64x64 patches from sim\train.npz.
 
-Trains on random 64x64 patches from sim\train.npz at the TRAINING doses only
-(125000 and 31250); 62500 and 15625 stay unseen until evaluation. After every
-epoch it checks PSNR on full validation slices and keeps the best model.
+Training doses only (125000, 31250); 62500 and 15625 stay unseen. Best model by validation
+PSNR at the training doses. Full state saved every epoch; rerunning resumes (--fresh restarts).
 
-Usage (from D:\pinn):
-    python scripts\train.py --name mse_tiny --epochs 2 --patches 2000 --train-slices 20   # quick test
-    python scripts\train.py --name mse_baseline                                           # full run
-The same command works on a GPU machine (e.g. Kaggle); it picks the GPU automatically.
+    python scripts\train.py --name mse_baseline
+    python scripts\train.py --name pm_edge --loss pm_edge --lam 0.2 --lam2 3 --c 2
 
-Output in runs\<name>\: best.pt, last.pt, log.csv, config.json, checkpoint.pt
-
-Resuming: after EVERY epoch the full training state (weights, optimizer, learning-rate
-schedule, epoch, best score, random-number states) is saved to checkpoint.pt. If the
-laptop switches off, just run the SAME command again: it continues from the last
-finished epoch (only the epoch that was in progress is lost). Use --fresh to start over.
-A finished run is not retrained; it just reports that it is done.
+Output in runs\<name>\: best.pt, last.pt, checkpoint.pt, log.csv, config.json
 """
 import argparse
 import csv
@@ -31,7 +22,7 @@ from torch.utils.data import DataLoader
 from ldct import dataset as DS
 from ldct import losses as L
 from ldct import metrics as M
-from ldct.model import DnCNN, n_params, pick_device
+from ldct.model import DnCNN, REDCNN, n_params, pick_device
 
 
 @torch.no_grad()
@@ -64,6 +55,7 @@ def main():
     ap.add_argument("--patch-size", type=int, default=64)
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--arch", default="dncnn", help="dncnn or redcnn")
     ap.add_argument("--depth", type=int, default=10)
     ap.add_argument("--channels", type=int, default=48)
     ap.add_argument("--train-slices", type=int, default=None, help="use only the first N training slices")
@@ -88,11 +80,10 @@ def main():
     dl = DataLoader(ds, batch_size=a.batch, num_workers=a.workers,
                     worker_init_fn=DS.worker_init if a.workers else None, drop_last=True)
 
-    # Typical noise level of the training data (median of the noise maps inside the body),
-    # used by wmse and pm_fixed, and as a floor for pm_noise.
+    # Median noise level inside the body (fixed kappa and kappa floor).
     body = train["clean"] > 0.15
     sigma_ref = float(np.median(np.concatenate([train["map"][d][body].astype(np.float32) for d in train_doses])))
-    model = DnCNN(a.depth, a.channels).to(device)
+    model = (REDCNN(a.channels) if a.arch == "redcnn" else DnCNN(a.depth, a.channels)).to(device)
     loss_fn = L.get_loss(a.loss, lam=a.lam, lam2=a.lam2, c=a.c, sigma_ref=sigma_ref, smooth_px=a.smooth_px)
     opt = torch.optim.Adam(model.parameters(), lr=a.lr)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=a.epochs * len(dl))
@@ -147,8 +138,7 @@ def main():
         lr = opt.param_groups[0]["lr"]
         log.writerow([ep, f"{tot / nb:.6g}", f"{tmse / nb:.6g}", f"{treg / nb:.6g}", f"{lr:.3g}", f"{time.time() - te:.0f}"] + [f"{v[d]:.3f}" for d in all_doses])
         log_f.flush()
-        # Full training state for resuming; written to a temp file first so a power cut
-        # during saving cannot leave a broken checkpoint.
+        # Resume state; temp file first so a power cut cannot corrupt it.
         tmp = out / "checkpoint.tmp"
         torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(),
                     "epoch": ep, "best": best, "torch_rng": torch.get_rng_state(),

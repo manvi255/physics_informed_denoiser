@@ -1,5 +1,4 @@
-# Waits for the seeds pipeline to finish, then runs the synthetic-nodule test on all models.
-# SAFE TO STOP: rerun it. The nodule set and each model's scores are cached and skipped.
+# Nodule test on all models, after the seeds pipeline. Resumable (cached).
 $py = ".venv\Scripts\python.exe"
 Write-Output "===== waiting for seeds pipeline  $(Get-Date -Format HH:mm) ====="
 while (-not (Select-String -Path outputs\seeds_log.txt -Pattern "SEEDS PIPELINE DONE" -Quiet)) {

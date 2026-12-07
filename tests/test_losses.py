@@ -1,4 +1,4 @@
-r"""Checks that the Phase 4 losses behave as the maths says. Run:  python tests\test_losses.py"""
+r"""Loss checks.  python tests\test_losses.py"""
 import sys
 from pathlib import Path
 

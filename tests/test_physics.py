@@ -1,4 +1,4 @@
-r"""Quick checks that the physics behaves. Run:  python tests\test_physics.py"""
+r"""Physics checks.  python tests\test_physics.py"""
 import sys
 from pathlib import Path
 

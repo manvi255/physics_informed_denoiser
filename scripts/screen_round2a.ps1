@@ -1,6 +1,4 @@
-# Phase 4 screening round 2a: two more settings of the ORIGINAL idea (PM, PDE-residual form),
-# same short schedule as round 1, so nobody can say I only tried one setting.
-# Run from D:\pinn:   powershell -ExecutionPolicy Bypass -File scripts\screen_round2a.ps1
+# Screening round 2a: two more settings of the PM residual loss.
 $py = ".venv\Scripts\python.exe"
 $common = @("--epochs", "8", "--patches", "4000", "--val-slices", "5")
 $runs = @(

@@ -1,12 +1,8 @@
-r"""Phase 3: evaluate a trained model on the TEST patients, at all 4 doses.
+r"""Evaluate one model on the test slices at all 4 doses (62500 and 15625 unseen).
 
-For every test slice and dose it compares the noisy input (plain FBP) and the
-network output against the clean target, and prints mean PSNR / SSIM / RMSE.
-Doses 62500 and 15625 were never seen in training.
-
-Usage (from D:\pinn):
     python scripts\evaluate.py --run runs\mse_baseline
-Output in the run folder: test_metrics.json, test_metrics.md, test_examples.png
+
+Writes test_metrics.json, test_metrics.md and test_examples.png in the run folder.
 """
 import argparse
 import json
@@ -21,7 +17,7 @@ import torch
 
 from ldct import dataset as DS
 from ldct import metrics as M
-from ldct.model import DnCNN, pick_device
+from ldct.model import build_model, pick_device
 
 
 def main():
@@ -38,7 +34,7 @@ def main():
     run = Path(a.run)
     device = pick_device(a.device)
     ck = torch.load(run / a.ckpt, map_location=device)
-    model = DnCNN(**ck["config"]).to(device).eval()
+    model = build_model(ck["config"]).to(device).eval()
     model.load_state_dict(ck["model"])
     info = DS.load_info(a.sim_dir)
     doses, train_doses = info["doses"], info["train_doses"]
@@ -73,7 +69,7 @@ def main():
     (run / "test_metrics.md").write_text(table + "\n")
     (run / "test_metrics.json").write_text(json.dumps({str(d): v for d, v in res.items()}, indent=2))
 
-    # Picture: for the lowest and highest dose show noisy, denoised, clean and the error, plus a zoom.
+    # Figure: highest and lowest dose, full slice and zoom.
     clean = data["clean"][a.example].astype(np.float32)
     show = [doses[0], doses[-1]]
     fig, ax = plt.subplots(2 * len(show), 4, figsize=(15, 7.6 * len(show)))

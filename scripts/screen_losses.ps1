@@ -1,7 +1,4 @@
-# Phase 4 screening: train every loss with the SAME short schedule, then evaluate and compare.
-# Short schedule (8 epochs x 4000 patches, ~25-30 min per run on the laptop CPU) to rank the
-# losses quickly; the winners get the full 30-epoch schedule afterwards (ideally on Kaggle).
-# Run from D:\pinn:   powershell -ExecutionPolicy Bypass -File scripts\screen_losses.ps1
+# Loss screening: every loss with the same short schedule (8 epochs x 4000 patches).
 $ErrorActionPreference = "Continue"
 $py = ".venv\Scripts\python.exe"
 $common = @("--epochs", "8", "--patches", "4000", "--val-slices", "5")

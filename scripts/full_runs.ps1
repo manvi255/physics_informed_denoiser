@@ -1,11 +1,5 @@
-# Phase 4 full runs: the screening winners with the SAME 30-epoch schedule as the MSE baseline,
-# then test-set evaluation and the final comparison table. ~3 h per run on the laptop CPU.
-# Run from D:\pinn:   powershell -ExecutionPolicy Bypass -File scripts\full_runs.ps1
-#
-# SAFE TO STOP: if the laptop switches off, just run this script again.
-#  - runs that are finished AND evaluated are skipped,
-#  - a run that was interrupted continues from its last finished epoch (train.py resumes
-#    from runs\<name>\checkpoint.pt automatically).
+# Full 30-epoch runs of the screening winners, then test evaluation.
+# Resumable: evaluated runs are skipped, training resumes from checkpoint.
 $py = ".venv\Scripts\python.exe"
 $runs = @(
     @("full_pm_edge_c2",        "--loss", "pm_edge",      "--lam", "0.2", "--lam2", "1", "--c", "2"),

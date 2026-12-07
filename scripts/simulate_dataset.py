@@ -1,14 +1,8 @@
-r"""Step 2: simulate noisy versions of many slices once and save them to disk.
+r"""Simulate the train / val / test slices once and save them.
 
-Each output file (one per split) is a compressed .npz holding, for every slice:
-    clean_gt   original clean image
-    clean_fbp  clean image after the same projection+reconstruction (training target)
-    noisy_<I0> noisy low-dose reconstruction at each dose
-    map_<I0>   noise std map at each dose
+sim\<split>.npz per slice: clean_gt, clean_fbp (target), noisy_<I0>, map_<I0>.
 
-Usage:
     python scripts\simulate_dataset.py --data-dir data --n-train 200 --n-val 40 --n-test 60
-    python scripts\simulate_dataset.py --phantom --n-train 4 --n-val 2 --n-test 2   # quick test
 """
 import argparse
 import json
@@ -23,7 +17,7 @@ from ldct import data as D
 from ldct import physics as P
 
 DOSES = [125000, 62500, 31250, 15625]   # 12.5%, 6.25%, 3.1%, 1.6% of the routine dose (1e6)
-# Doses used for TRAINING. The others are held out to test unseen doses later.
+# Training doses; 62500 and 15625 are held out.
 TRAIN_DOSES = [125000, 31250]
 
 

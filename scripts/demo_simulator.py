@@ -1,8 +1,7 @@
-r"""Step 2: simulate low-dose scans at 4 doses, build the noise map, sanity-check.
+r"""One slice at the 4 doses with noise maps; checks noise ~ 1/sqrt(dose).
 
-Usage:
     python scripts\demo_simulator.py --data-dir data --slice 0
-    python scripts\demo_simulator.py --phantom        # test without the dataset
+    python scripts\demo_simulator.py --phantom
 """
 import argparse
 from pathlib import Path

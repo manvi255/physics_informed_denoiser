@@ -1,14 +1,9 @@
-r"""Score trained models on ALL test slices (sim\test_all, 687 slices, 10 patients), per slice.
+r"""Per-slice scores on all 687 test slices (sim\test_all) for each run.
 
-For each run it writes runs\<name>\test_all_per_slice.csv with one row per slice and dose:
-patient, slice, dose, psnr, ssim, rmse_hu, rmse_edge_hu, rmse_flat_hu. The noisy input
-itself is scored once into outputs\test_all_noisy_per_slice.csv. These per-slice files are
-what scripts\seed_report.py uses for means, seed spread and confidence intervals.
+Writes runs\<name>\test_all_per_slice.csv, and the noisy input once to outputs\.
+Runs that already have the file are skipped (--force to redo).
 
-SAFE TO STOP: runs that already have their csv are skipped (use --force to redo).
-
-Usage (from D:\pinn):
-    python scripts\eval_test_all.py runs\mse_baseline runs\full_pm_edge_c2_lam2_3 ...
+    python scripts\eval_test_all.py runs\mse_baseline runs\full_pm_edge_c2_lam2_3
 """
 import argparse
 import csv
@@ -19,7 +14,7 @@ import numpy as np
 import torch
 
 from ldct import metrics as M
-from ldct.model import DnCNN, pick_device
+from ldct.model import build_model, pick_device
 
 COLS = ["patient", "slice", "dose", "psnr", "ssim", "rmse_hu", "rmse_edge_hu", "rmse_flat_hu"]
 
@@ -72,7 +67,7 @@ def main():
             print(f"{run.name}: already scored - skipping", flush=True)
             continue
         ck = torch.load(run / a.ckpt, map_location=device)
-        model = DnCNN(**ck["config"]).to(device).eval()
+        model = build_model(ck["config"]).to(device).eval()
         model.load_state_dict(ck["model"])
 
         @torch.no_grad()

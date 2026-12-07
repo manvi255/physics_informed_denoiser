@@ -1,14 +1,8 @@
-r"""Step 1: split patients (NOT slices) into train / validation / test.
+r"""Patient-level train / val / test split (40 / 10 / 10 patients).
 
-Why by patient? Neighbouring slices of one patient look almost identical. If
-slice 10 is in training and slice 11 in testing, the test is secretly easy
-("data leakage"). So every patient goes to exactly one group.
+Split by patient, not by slice: neighbouring slices are near-identical, so a slice split leaks.
+Needs the LoDoPaB test patient-id CSV (zenodo 3384092) in data\.
 
-Needs the CSV that lists the patient id of every slice. Download it from
-https://zenodo.org/records/3384092 (a small file with "patient_ids" and "test"
-in its name) and put it next to the zip in D:\pinn\data.
-
-Usage:
     python scripts\make_split.py --data-dir data
 """
 import argparse
@@ -23,7 +17,7 @@ from ldct import data as D
 
 
 def read_ids(csv_path: Path) -> np.ndarray:
-    # Take every integer in the file, whether ids are one per line or comma separated.
+    # Every integer in the file (one per line or comma separated).
     return np.array([int(v) for v in re.findall(r"-?\d+", csv_path.read_text())])
 
 
@@ -52,8 +46,7 @@ def main():
     ids = read_ids(csv)
     n_slices = D.count_slices(a.data_dir)
     print(f"{len(ids)} ids in {csv.name}, {n_slices} slices in the data")
-    # The last HDF5 file holds 128 rows but fewer real slices (3553 real of 3584 rows in
-    # the test zip). Rows past the last id are padding and are ignored.
+    # The last HDF5 file is padded (3553 real slices of 3584 rows); padding is ignored.
     pad = n_slices - len(ids)
     if pad < 0 or pad >= 128:
         raise SystemExit("Number of ids and slices differ, so the CSV does not match this data.")
