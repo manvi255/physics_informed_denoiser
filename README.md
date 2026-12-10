@@ -41,12 +41,53 @@ The test set is 687 slices from 10 patients who were never used in training. I t
 - CNR is the same for both methods.
 - In the ablation, the PDE term alone dims nodules the most, which shows the edge term is what protects them.
 
+**Ablation (8-epoch screening, 1 seed).** Each cell is PSNR (dB) / edge RMSE (HU) / flat RMSE (HU).
+
+| Loss | 125k | 15.6k* |
+|---|---|---|
+| MSE | 41.27 / 38.0 / 16.9 | 35.43 / 62.4 / 36.5 |
+| PDE only | 41.57 / 36.6 / 16.2 | 35.81 / 60.4 / 32.7 |
+| Edge only | 42.43 / 27.8 / 17.2 | 35.37 / 56.4 / 39.8 |
+| PDE + edge | 42.41 / 27.7 / 16.7 | 35.79 / 55.6 / 35.2 |
+
+- The edge term gives most of the edge gain but leaves extra noise in flat tissue at low dose.
+- The PDE term removes that noise, so the combination is best or tied at every dose.
+- κ(x) = 2σ(x) is slightly better than a fixed threshold for both terms.
+
+**Second network: RED-CNN** (Chen et al. 2017, 48 channels, 1 seed), same data and test set.
+
+| Dose | Edge RMSE, MSE | Edge RMSE, mine | Nodule contrast, MSE | Nodule contrast, mine |
+|---|---|---|---|---|
+| 125k | 20.0 | 18.7 | 0.988 | 1.00 |
+| 62.5k* | 24.3 | 23.3 | 0.982 | 0.993 |
+| 31.25k | 31.2 | 30.6 | 0.988 | 0.997 |
+| 15.6k* | 42.2 | 42.2 | 0.996 | 1.01 |
+
+- Edges are significantly sharper at the three higher doses; nodule contrast is significantly better at every dose.
+- At the lowest dose, flat regions keep more noise (27.0 vs 25.4 HU) and PSNR is 0.2 dB lower.
+
+**Real scans: Mayo LDCT-and-Projection-data (TCIA).** 6 test patients, 360 real low-dose / full-dose slice pairs (data not included in this repository).
+
+| Model | PSNR (dB) | Edge RMSE (HU) |
+|---|---|---|
+| Low-dose input | 25.3 | 186 |
+| MSE, simulation only | 27.6 | 168 |
+| Mine, simulation only | 27.6 | 163 |
+| PDE only, simulation only | 28.4 | 163 |
+| MSE, fine-tuned on 6 other real patients | 33.0 | 110 |
+| Mine, fine-tuned on 6 other real patients | 32.9 | 113 |
+
+- Trained on simulation only, my loss keeps edges significantly better than MSE on real scans.
+- Fine-tuning on real scans gives about +5 dB for every model.
+- After fine-tuning, MSE is slightly ahead on RMSE-based scores. The full-dose reference has about 59 HU of its own noise, so these scores reward outputs that keep that noise. Measured without the reference noise (60 slices), my fine-tuned model leaves less noise in flat tissue (25–27 vs 30 HU) with equally sharp edges.
+
 **Limitations**
 - The gains are modest (5–10% on edges).
-- At the lowest dose, flat regions keep a little more noise (25.8 vs 25.1 HU).
-- The noise is simulated: a parallel-beam geometry, Poisson noise only, no electronic noise and no beam hardening.
+- At the lowest dose, flat regions keep a little more noise than with MSE.
+- Training noise is simulated: parallel-beam geometry, Poisson noise only, no electronic noise and no beam hardening.
+- The ablation and RED-CNN results use one seed; the reference-free Mayo check has no confidence intervals yet.
 
-The full report is in `outputs/final_report.md`, and the detailed tables are in `outputs/seeds_report.md` and `outputs/nodule_report.md`.
+The full report is in `outputs/final_report.md`; detailed tables are in `outputs/seeds_report.md`, `outputs/nodule_report.md`, `outputs/ablation_report.md`, `outputs/redcnn_report.md` and `outputs/nodule_report_redcnn.md`.
 
 ## Repository layout
 
