@@ -56,7 +56,7 @@ def main():
                              for k in rows[0]}
                       for kind, rows in (("noisy_fbp", rows_in), ("denoised", rows_out))}
 
-    lines = [f"Test set: {n} slices from the 10 test patients. Model: {run.name} ({a.ckpt}, epoch {ck['epoch']}).",
+    lines = [f"{a.split} set: {n} slices. Model: {run.name} ({a.ckpt}, epoch {ck['epoch']}).",
              "", "| Dose I0 | seen in training? | input PSNR | output PSNR | input SSIM | output SSIM | input RMSE (HU) | output RMSE (HU) | output edge RMSE (HU) | output flat RMSE (HU) |",
              "|---|---|---|---|---|---|---|---|---|---|"]
     for d in doses:
@@ -66,8 +66,11 @@ def main():
                      f"{o_['rmse_edge_hu'][0]:.1f} | {o_['rmse_flat_hu'][0]:.1f} |")
     table = "\n".join(lines)
     print(table)
-    (run / "test_metrics.md").write_text(table + "\n")
-    (run / "test_metrics.json").write_text(json.dumps({str(d): v for d, v in res.items()}, indent=2))
+    tag = "test" if a.split == "test" else a.split
+    (run / f"{tag}_metrics.md").write_text(table + "\n")
+    (run / f"{tag}_metrics.json").write_text(json.dumps({str(d): v for d, v in res.items()}, indent=2))
+    if a.split != "test":
+        return
 
     # Figure: highest and lowest dose, full slice and zoom.
     clean = data["clean"][a.example].astype(np.float32)

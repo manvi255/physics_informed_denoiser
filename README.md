@@ -14,7 +14,7 @@ In this project I keep a small, standard network (DnCNN) and change only the **l
 
 ## Results
 
-The test set is 687 slices from 10 patients who were never used in training. I trained each method with 3 random seeds and computed 95% confidence intervals with a bootstrap over patients. Doses marked * were never seen in training.
+The test set is 687 slices from 10 patients who were never used in training. I trained each method with 3 random seeds and computed 95% confidence intervals with a bootstrap over patients. Doses marked * were never seen in training. The loss and its weights were chosen on the 10 validation patients (`outputs/val_selection.md`); the test patients were used once, for the final numbers.
 
 **Edge error (HU, lower is better)**
 
@@ -27,6 +27,7 @@ The test set is 687 slices from 10 patients who were never used in training. I t
 
 - The edge gain is significant at every dose, and ours wins 3/3 seed pairs.
 - PSNR is also better at every dose, by +0.45, +0.33, +0.21 and +0.07 dB.
+- MSE blurs edges: at the highest dose its edge error (21.4 HU) is higher than that of the noisy input (20.0 HU). My loss is the only one of the two that ends up below the input (19.2 HU).
 
 **Synthetic nodule test:** I inserted 151 nodules (3/5/8 mm, +100 to +500 HU) into lung regions.
 
@@ -66,7 +67,7 @@ The test set is 687 slices from 10 patients who were never used in training. I t
 - Edges are significantly sharper at the three higher doses; nodule contrast is significantly better at every dose.
 - At the lowest dose, flat regions keep more noise (27.0 vs 25.4 HU) and PSNR is 0.2 dB lower.
 
-**Real scans: Mayo LDCT-and-Projection-data (TCIA).** 6 test patients, 360 real low-dose / full-dose slice pairs (data not included in this repository).
+**Real scans: Mayo LDCT-and-Projection-data (TCIA).** 6 test patients, 360 real low-dose / full-dose slice pairs The scans are not included; `scripts/download_mayo.sh` fetches them from TCIA using the series list in `mayo/series_list.txt`.
 
 | Model | PSNR (dB) | Edge RMSE (HU) |
 |---|---|---|
@@ -79,10 +80,12 @@ The test set is 687 slices from 10 patients who were never used in training. I t
 
 - Trained on simulation only, my loss keeps edges significantly better than MSE on real scans.
 - Fine-tuning on real scans gives about +5 dB for every model.
-- After fine-tuning, MSE is slightly ahead on RMSE-based scores. The full-dose reference has about 59 HU of its own noise, so these scores reward outputs that keep that noise. Measured without the reference noise (60 slices), my fine-tuned model leaves less noise in flat tissue (25–27 vs 30 HU) with equally sharp edges.
+- After fine-tuning, MSE is slightly ahead on RMSE-based scores. The full-dose reference has about 59 HU of its own noise, so these scores reward outputs that keep that noise. Measured without the reference noise (60 slices), my fine-tuned model leaves less noise in flat tissue (25–27 vs 30 HU) with equally sharp edges (`outputs/mayo_noise_check.md`).
+- Trained on simulation only, PDE only scores the highest PSNR because it smooths more: it leaves 131 HU of noise in flat tissue against 152 HU for PDE + edge, with slightly softer edges (`outputs/mayo_noise_check_simonly.md`). The edge term was trained under weaker simulated noise and keeps some noise-like detail on real scans; fine-tuning removes this gap.
 
 **Limitations**
-- The gains are modest (5–10% on edges).
+- The gains are modest: 5–10% on edges and 0.07–0.45 dB in PSNR.
+- The baselines so far are MSE, weighted MSE and total variation; L1, SSIM + L1 and gradient-loss baselines are in progress.
 - At the lowest dose, flat regions keep a little more noise than with MSE.
 - Training noise is simulated: parallel-beam geometry, Poisson noise only, no electronic noise and no beam hardening.
 - The ablation and RED-CNN results use one seed; the reference-free Mayo check has no confidence intervals yet.
@@ -95,6 +98,7 @@ The full report is in `outputs/final_report.md`; detailed tables are in `outputs
 src/ldct/      physics.py (simulator), data.py, dataset.py, model.py, losses.py, metrics.py
 scripts/       simulation, training, evaluation, seed and nodule tests
 tests/         sanity checks for the physics and the losses
+mayo/          TCIA series list for the real-scan test
 outputs/       logs, reports, figures
 docs/          explainer
 ```
@@ -120,3 +124,16 @@ python scripts\nodule_test.py --base "MSE=runs\mse_baseline" --comp "Ours=runs\p
 ```
 
 Training saves its full state every epoch, so if it stops, run the same command again and it resumes.
+
+Real-scan test (needs `pydicom`):
+
+```
+bash scripts/download_mayo.sh
+python scripts\extract_mayo.py
+python scripts\simulate_low_doses.py
+python scripts\finetune_mayo.py --init runs\pm_edge --name ft_pm_edge
+python scripts\mayo_eval.py --base "MSE=runs\mse_baseline" --comp "Ours=runs\pm_edge"
+python scripts\mayo_noise_check.py runs\ft_pm_edge
+```
+
+Tests run automatically on every push (`.github/workflows/tests.yml`). Licensed under MIT.
